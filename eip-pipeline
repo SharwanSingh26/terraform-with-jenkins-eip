@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    tools {
+  terraform 'terraform'
+}
+    stages {
+        stage('gitcheckout') {
+            steps {
+                git branch: 'main', credentialsId: 'Jenkins', url: 'https://github.com/yelmame/terraform-with-jenkins-eip.git'
+            }
+        }
+        stage('terraform initialization'){
+            steps{
+                sh 'terraform init'
+            }
+        }
+        stage('terraform apply'){
+            steps{
+                sh 'terraform destroy --auto-approve'
+            }
+        }
+    }
+}
